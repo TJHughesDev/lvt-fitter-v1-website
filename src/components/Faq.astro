@@ -1,0 +1,43 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import Icon from "./Icon.astro";
+import { faqs, site } from "../data/site";
+---
+
+<section id="faqs" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto max-w-3xl px-5 sm:px-8">
+    <SectionHeading
+      eyebrow="FAQs"
+      title="Questions we get asked a lot"
+      body="Still not sure about something? Give us a ring — we'd rather answer it now than after you've committed."
+    />
+
+    <div class="mt-12 divide-y divide-ink-100 border-y border-ink-100">
+      {
+        faqs.map((faq) => (
+          <details data-reveal class="group py-1" name="faq">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-bold text-ink-900 transition-colors hover:text-brand-600 [&::-webkit-details-marker]:hidden">
+              {faq.q}
+              <Icon
+                name="chevron"
+                class="size-5 shrink-0 text-brand-500 transition-transform duration-300 group-open:-rotate-180"
+                stroke={2.5}
+              />
+            </summary>
+            <p class="pb-6 pr-10 leading-relaxed text-ink-600">{faq.a}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <p class="mt-10 text-center text-ink-600">
+      Something else on your mind?
+      <a
+        href={site.phoneHref}
+        class="font-display font-bold text-brand-600 underline underline-offset-4 hover:text-brand-700"
+      >
+        Call {site.phone}
+      </a>
+    </p>
+  </div>
+</section>

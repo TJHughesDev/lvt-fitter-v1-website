@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+import heroImage from "../images/serenity-lvt-herringbone-flooring-orlando-p3091-14294_image.png";
+
+const heroAlt =
+  "Herringbone LVT flooring laid across a bright open-plan living room with floor-to-ceiling windows";
+
+const badges = [
+  { icon: "shield", label: "Fully insured" },
+  { icon: "check", label: "10-year guarantee" },
+  { icon: "pound", label: "Free fixed quotes" },
+  { icon: "ruler", label: "15+ years' experience" },
+] as const;
+---
+
+<section id="top" class="relative overflow-hidden bg-white pt-20">
+  <!-- Angled photo panel, lifted from the invoice header.
+       Starts below the 5rem header so the nav always sits on white. -->
+  <div class="absolute bottom-0 right-0 top-20 hidden w-[46%] lg:block" aria-hidden="true">
+    <div class="clip-angle-l absolute inset-0 bg-ink-800">
+      <Image
+        src={heroImage}
+        alt=""
+        widths={[480, 760, 1000]}
+        sizes="46vw"
+        class="size-full object-cover"
+        style="object-position: center 65%;"
+      />
+      <!-- Slight charcoal wash to tie the photo back to the brand -->
+      <div class="absolute inset-0 bg-ink-800/25"></div>
+    </div>
+    <!-- Teal accent slash -->
+    <div
+      class="absolute inset-y-0 left-0 w-[clamp(2rem,8vw,7rem)] bg-brand-500"
+      style="clip-path: polygon(100% 0, 100% 0, 22% 100%, 0 100%);"
+    >
+    </div>
+  </div>
+
+  <div class="relative mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_44%] lg:py-28">
+    <div class="max-w-2xl">
+      <p
+        class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-1.5 text-sm font-bold uppercase tracking-[0.12em] text-brand-700 ring-1 ring-brand-200/70"
+      >
+        <span class="size-1.5 rounded-full bg-brand-500"></span>
+        Manchester &amp; the North West
+      </p>
+
+      <h1 class="mt-6 font-display text-[clamp(2.5rem,6.2vw,4.25rem)] font-extrabold leading-[0.98] text-ink-900">
+        LVT flooring,<br />
+        <span class="text-brand-500">fitted properly.</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-600 sm:text-xl">
+        Specialist installers of luxury vinyl tile for homes and businesses. We prepare the
+        subfloor the way manufacturers actually specify — which is why our floors still look
+        right years later.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href="#quote"
+          class="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-brand-500 px-7 py-4 font-display text-base font-bold uppercase tracking-wide text-white shadow-lg shadow-brand-500/25 transition-all hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-xl hover:shadow-brand-500/30"
+        >
+          Get your free quote
+          <Icon name="arrow" class="size-5 transition-transform group-hover:translate-x-1" stroke={2.25} />
+        </a>
+        <a
+          href={site.phoneHref}
+          class="inline-flex items-center justify-center gap-2.5 rounded-xl border-2 border-ink-200 bg-white px-7 py-4 font-display text-base font-bold text-ink-900 transition-colors hover:border-brand-400 hover:text-brand-600"
+        >
+          <Icon name="phone" class="size-5 text-brand-500" stroke={2} />
+          {site.phone}
+        </a>
+      </div>
+
+      <ul class="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 sm:max-w-lg">
+        {
+          badges.map((b) => (
+            <li class="flex items-center gap-2.5 text-[0.9375rem] font-semibold text-ink-700">
+              <span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
+                <Icon name={b.icon} class="size-4" stroke={2.25} />
+              </span>
+              {b.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Mobile / tablet visual -->
+    <div class="relative lg:hidden">
+      <div class="overflow-hidden rounded-2xl shadow-lift">
+        <Image
+          src={heroImage}
+          alt={heroAlt}
+          widths={[480, 760, 1000]}
+          sizes="(min-width: 640px) 640px, 100vw"
+          class="aspect-4/3 w-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+</section>

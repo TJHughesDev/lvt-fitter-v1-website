@@ -1,0 +1,102 @@
+---
+/**
+ * Generated LVT floor patterns used as gallery placeholders.
+ * Replace these with real project photography when you have it — see README.
+ */
+interface Props {
+  pattern: "herringbone" | "plank" | "tile" | "chevron";
+  class?: string;
+  tone?: "wood" | "stone";
+}
+
+const { pattern, class: className = "", tone } = Astro.props;
+
+const palette =
+  (tone ?? (pattern === "tile" ? "stone" : "wood")) === "stone"
+    ? ["#a7afb3", "#98a1a6", "#b3babd", "#8f989d", "#a0a9ad"]
+    : ["#b98b5e", "#a9784e", "#c49a70", "#9c6d45", "#b07f52"];
+
+const uid = Math.random().toString(36).slice(2, 8);
+const W = 400;
+const H = 300;
+
+// Deterministic-ish tone picker so each shape varies but stays in palette
+const shade = (n: number) => palette[Math.abs(Math.round(Math.sin(n * 12.9898) * 43758.5) % palette.length)];
+
+type Shape = { d?: string; x?: number; y?: number; w?: number; h?: number; t?: string; fill: string };
+const shapes: Shape[] = [];
+
+if (pattern === "plank") {
+  const ph = 34;
+  const pw = 150;
+  let n = 0;
+  for (let r = -1; r * ph < H + ph; r++) {
+    const offset = ((r % 3) + 3) % 3 * 55;
+    for (let x = offset - pw * 2; x < W + pw; x += pw + 3) {
+      shapes.push({ x, y: r * ph, w: pw, h: ph - 3, fill: shade(n++) });
+    }
+  }
+} else if (pattern === "tile") {
+  const size = 74;
+  let n = 0;
+  for (let r = -1; r * size < H + size; r++) {
+    for (let c = -1; c * size < W + size; c++) {
+      shapes.push({ x: c * size, y: r * size, w: size - 4, h: size - 4, fill: shade(n++) });
+    }
+  }
+} else {
+  // herringbone + chevron: planks laid on a 45° zigzag
+  const pw = pattern === "herringbone" ? 26 : 30; // plank width
+  const pl = pattern === "herringbone" ? 104 : 150; // plank length
+  const k = pl * Math.SQRT1_2; // run of one plank on each axis
+  const step = pw * Math.SQRT2; // vertical distance between rows
+  const rowShift = pattern === "herringbone" ? step : 0;
+  let n = 0;
+  for (let r = -3; r * step < H + step * 3; r++) {
+    const xoff = r * rowShift - 200;
+    for (let i = -2; i * k + xoff < W + k; i++) {
+      const up = i % 2 === 0;
+      const x = i * k + xoff;
+      const y = r * step + (up ? 0 : -k);
+      shapes.push({
+        t: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${up ? -45 : 45})`,
+        w: pl,
+        h: pw - 2,
+        fill: shade(n++),
+      });
+    }
+  }
+}
+---
+
+<svg
+  class={className}
+  viewBox={`0 0 ${W} ${H}`}
+  preserveAspectRatio="xMidYMid slice"
+  xmlns="http://www.w3.org/2000/svg"
+  role="presentation"
+  aria-hidden="true"
+>
+  <defs>
+    <clipPath id={`clip-${uid}`}><rect width={W} height={H} /></clipPath>
+    <linearGradient id={`veil-${uid}`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16181a" stop-opacity="0.05" />
+      <stop offset="55%" stop-color="#16181a" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#16181a" stop-opacity="0.80" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path={`url(#clip-${uid})`}>
+    <rect width={W} height={H} fill={palette[1]} />
+    {
+      shapes.map((s) =>
+        s.t ? (
+          <rect transform={s.t} y={-(s.h ?? 0) / 2} width={s.w} height={s.h} fill={s.fill} rx="1.5" />
+        ) : (
+          <rect x={s.x} y={s.y} width={s.w} height={s.h} fill={s.fill} rx="2" />
+        )
+      )
+    }
+    <rect width={W} height={H} fill={`url(#veil-${uid})`} />
+  </g>
+</svg>

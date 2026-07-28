@@ -1,0 +1,66 @@
+---
+/**
+ * LVT FITTER wordmark, redrawn as SVG paths so it needs no font and stays
+ * crisp at any size. `variant="light"` flips the steel gradient to white for
+ * use on the dark charcoal panels.
+ *
+ * If you have the original vector logo, drop it in `public/` and swap this
+ * component's contents for an <img> — everything else will keep working.
+ */
+interface Props {
+  class?: string;
+  variant?: "dark" | "light";
+  title?: string;
+}
+
+const { class: className = "", variant = "dark", title = "LVT Fitter" } = Astro.props;
+
+// Unique gradient id so multiple logos on one page don't collide
+const gid = `lvt-steel-${Math.random().toString(36).slice(2, 8)}`;
+
+const steel =
+  variant === "light"
+    ? [
+        { offset: "0%", color: "#ffffff" },
+        { offset: "38%", color: "#e6eaec" },
+        { offset: "100%", color: "#9aa2a6" },
+      ]
+    : [
+        { offset: "0%", color: "#e2e5e6" },
+        { offset: "30%", color: "#9aa0a3" },
+        { offset: "62%", color: "#4a4f52" },
+        { offset: "100%", color: "#17191b" },
+      ];
+---
+
+<svg
+  class={className}
+  viewBox="0 0 300 190"
+  role="img"
+  aria-label={title}
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id={gid} gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="232" y2="120">
+      {steel.map((s) => <stop offset={s.offset} stop-color={s.color} />)}
+    </linearGradient>
+  </defs>
+
+  {/* L — brand teal */}
+  <path d="M0 0 H34 V90 H76 V120 H0 Z" fill="currentColor" class="text-brand-500" />
+
+  {/* V and T — steel gradient */}
+  <path d="M80 0 H114 L143 84 L172 0 H206 L161 120 H125 Z" fill={`url(#${gid})`} />
+  <path d="M210 0 H300 V30 H272 V120 H238 V30 H210 Z" fill={`url(#${gid})`} />
+
+  {/* FITTER — brand teal, letterspaced to the width of LVT */}
+  <g fill="currentColor" class="text-brand-500" fill-rule="evenodd">
+    <path d="M0 142 H40 V153 H11 V160.5 H35 V171.5 H11 V190 H0 Z" />
+    <path d="M57.8 142 H68.8 V190 H57.8 Z" />
+    <path d="M86.6 142 H126.6 V153 H112.1 V190 H101.1 V153 H86.6 Z" />
+    <path d="M144.4 142 H184.4 V153 H169.9 V190 H158.9 V153 H144.4 Z" />
+    <path d="M202.2 142 H240.2 V153 H213.2 V160.5 H236.2 V171.5 H213.2 V179 H240.2 V190 H202.2 Z" />
+    <path d="M258 142 H300 V175 H286 L300 190 H283 L269 175 V190 H258 Z M269 153 H289 V164 H269 Z" />
+  </g>
+</svg>

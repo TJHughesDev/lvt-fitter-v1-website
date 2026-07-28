@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+/* Fonts — self-hosted, no external requests */
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+@import "@fontsource/barlow/800.css";
+@import "@fontsource-variable/nunito-sans";
+
+@theme {
+  /* Brand teal — sampled from the logo / invoice header */
+  --color-brand-50: #f0fafd;
+  --color-brand-100: #daf2f9;
+  --color-brand-200: #b9e6f3;
+  --color-brand-300: #86d3ea;
+  --color-brand-400: #4cb8d9;
+  --color-brand-500: #179bb8;
+  --color-brand-600: #147f9b;
+  --color-brand-700: #16677d;
+  --color-brand-800: #1a5567;
+  --color-brand-900: #1a4757;
+  --color-brand-950: #0b2e3a;
+
+  /* Ink — the charcoal panel from the invoice */
+  --color-ink-50: #f6f7f7;
+  --color-ink-100: #e9ebec;
+  --color-ink-200: #d3d7d8;
+  --color-ink-300: #aeb4b7;
+  --color-ink-400: #838b8e;
+  --color-ink-500: #686f72;
+  --color-ink-600: #565c5f;
+  --color-ink-700: #414749;
+  --color-ink-800: #33383a;
+  --color-ink-900: #24282a;
+  --color-ink-950: #16181a;
+
+  --font-sans: "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(22 24 26 / 0.04), 0 8px 24px -8px rgb(22 24 26 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(22 24 26 / 0.05), 0 18px 40px -12px rgb(22 24 26 / 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink-700);
+    background-color: #fff;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink-900);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Angled charcoal panel, echoing the invoice header */
+.clip-angle-l {
+  clip-path: polygon(clamp(2rem, 8vw, 7rem) 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.clip-angle-r {
+  clip-path: polygon(0 0, 100% 0, calc(100% - clamp(2rem, 8vw, 7rem)) 100%, 0 100%);
+}
+
+/* Reveal-on-scroll: opt-in, degrades to visible without JS */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}

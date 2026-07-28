@@ -1,0 +1,75 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import Icon from "./Icon.astro";
+import FloorPattern from "./FloorPattern.astro";
+import { stats } from "../data/site";
+
+const reasons = [
+  {
+    title: "We don't skip the subfloor",
+    body: "Most failed LVT installs trace back to preparation, not the product. We moisture-test, level and prime every floor before fitting — and we'll tell you if a job needs more prep than you hoped.",
+  },
+  {
+    title: "Fixed quotes, itemised",
+    body: "You get a written breakdown of materials, preparation, installation and finishing before we start. The invoice at the end matches it.",
+  },
+  {
+    title: "Time-served fitters only",
+    body: "No subcontracted labour turning up in an unmarked van. The people who quote your job are the people who fit it.",
+  },
+  {
+    title: "We leave it clean",
+    body: "Dust sheets down, old flooring taken away, edges vacuumed and the room usable the moment we hand it back.",
+  },
+];
+---
+
+<section id="why-us" class="relative overflow-hidden bg-ink-900 py-20 text-ink-200 sm:py-28">
+  <FloorPattern
+    pattern="plank"
+    class="pointer-events-none absolute inset-0 size-full opacity-[0.07] mix-blend-luminosity"
+  />
+  <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/60 to-transparent"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <SectionHeading
+      eyebrow="Why choose us"
+      title="The difference is under the floor"
+      body="Anyone can lay a tile. The parts you never see are what separate a floor that lasts fifteen years from one that lifts in eighteen months."
+      light
+    />
+
+    <div class="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <ul class="space-y-8">
+        {
+          reasons.map((reason, i) => (
+            <li data-reveal style={`transition-delay:${i * 80}ms`} class="flex gap-5">
+              <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-500/15 text-brand-300 ring-1 ring-brand-400/25">
+                <Icon name="check" class="size-5" stroke={2.75} />
+              </span>
+              <div>
+                <h3 class="font-display text-xl font-bold text-white">{reason.title}</h3>
+                <p class="mt-2 leading-relaxed text-ink-300">{reason.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div data-reveal class="grid grid-cols-2 gap-4 self-start sm:gap-5">
+        {
+          stats.map((stat) => (
+            <div class="rounded-2xl border border-white/10 bg-white/[0.04] p-6 text-center backdrop-blur-sm sm:p-8">
+              <p class="font-display text-[clamp(2rem,5vw,2.9rem)] font-extrabold leading-none text-brand-400">
+                {stat.value}
+              </p>
+              <p class="mt-2.5 text-sm font-semibold uppercase tracking-wide text-ink-300">
+                {stat.label}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
