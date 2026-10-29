@@ -11,7 +11,7 @@ export const site = {
   url: "https://www.lvtfitter.co.uk",
   tagline: "LVT flooring specialists",
   description:
-    "Specialist LVT flooring installers covering Manchester and the North West. Free site surveys, expert subfloor preparation and a guaranteed finish on every domestic and commercial fit.",
+    "Friendly domestic & commercial LVT specialists with 15 years' experience covering Shropshire and Manchester. Expert subfloor preparation, professional LVT installation and honest, great-value advice for all budgets.",
 
   phone: "0161 123 4567",
   phoneHref: "tel:+441611234567",
@@ -71,8 +71,8 @@ export const services = [
   {
     icon: "plank",
     title: "LVT Supply & Fit",
-    body: "Full supply and installation from every major brand — Amtico, Karndean, Polyflor and more. One point of contact from sample to skirting.",
-    points: ["Domestic & commercial grade", "Trade pricing on materials", "Samples brought to you"],
+    body: "Full supply and installation from every major brand — Amtico, Karndean, Polyflor and more. From standard fitting to complex projects, with one point of contact from sample to skirting.",
+    points: ["Domestic & commercial grade", "Great value for all budgets", "Samples brought to you"],
   },
   {
     icon: "level",
@@ -83,7 +83,7 @@ export const services = [
   {
     icon: "herringbone",
     title: "Herringbone & Patterns",
-    body: "Herringbone, chevron, basketweave and custom borders set out properly — centred to the room, with feature strips and inlays cut on site.",
+    body: "Custom-look LVT finishes: herringbone, chevron, basketweave and custom borders set out properly — centred to the room, with feature strips and inlays cut on site.",
     points: ["Precision set-out", "Feature borders & inlays", "Design mock-ups before we cut"],
   },
   {
@@ -109,8 +109,8 @@ export const services = [
 export const process = [
   {
     step: "01",
-    title: "Free site survey",
-    body: "We visit, measure up, check subfloor condition and moisture, and talk through products and patterns with samples in hand.",
+    title: "Free consultation",
+    body: "An honest, detailed consultation. We visit, measure up, check subfloor condition and moisture, and talk through products and patterns with samples in hand.",
   },
   {
     step: "02",
@@ -410,11 +410,24 @@ export const testimonials = [
   },
 ] as const;
 
-export const areas = [
-  "Manchester", "Salford", "Stockport", "Trafford", "Altrincham", "Bolton",
-  "Bury", "Oldham", "Rochdale", "Wigan", "Warrington", "Macclesfield",
-  "Cheadle", "Sale", "Didsbury", "Chorlton",
+export const areaGroups = [
+  {
+    region: "Shropshire",
+    places: [
+      "Shrewsbury", "Telford", "Oswestry", "Bridgnorth", "Ludlow", "Market Drayton",
+      "Whitchurch", "Ellesmere", "Newport", "Wem",
+    ],
+  },
+  {
+    region: "Manchester",
+    places: [
+      "Manchester", "Salford", "Stockport", "Trafford", "Altrincham", "Bolton",
+      "Bury", "Oldham", "Sale", "Didsbury",
+    ],
+  },
 ] as const;
+
+export const areas = areaGroups.flatMap((g) => g.places);
 
 export const faqs = [
   {
