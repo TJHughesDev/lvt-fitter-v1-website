@@ -71,38 +71,59 @@ export const services = [
   {
     icon: "plank",
     title: "LVT Supply & Fit",
-    body: "Full supply and installation from every major brand — Amtico, Karndean, Polyflor and more. From standard fitting to complex projects, with one point of contact from sample to skirting.",
-    points: ["Domestic & commercial grade", "Great value for all budgets", "Samples brought to you"],
+    body: "Full supply and installation from every major brand. From standard fitting to complex projects, with one point of contact from sample to skirting.",
+    points: [
+      "Domestic & commercial grade",
+      "Textures recomended",
+      "Samples brought to you",
+    ],
   },
   {
     icon: "level",
     title: "Subfloor Preparation",
-    body: "The part that decides whether a floor lasts. We damp-proof, latex level and prepare every subfloor to manufacturer spec before a single tile goes down.",
-    points: ["Latex levelling compound", "Damp proof membranes", "Ply overlay & screed repair"],
+    body: "An often overlooked part but crucial to a long lasting floor",
+    points: [
+      "Vast experience in correcting problem subfloors",
+      "DPM",
+      "Plyboarding & screed repair",
+      "subfloor repairs",
+    ],
   },
   {
     icon: "herringbone",
     title: "Herringbone & Patterns",
-    body: "Custom-look LVT finishes: herringbone, chevron, basketweave and custom borders set out properly — centred to the room, with feature strips and inlays cut on site.",
-    points: ["Precision set-out", "Feature borders & inlays", "Design mock-ups before we cut"],
+    body: "Custom design LVT finishes and standard patterns from straight lay to heringbone and basket weeve and everything in between ",
+    points: [
+      "Precision set-out",
+      "Feature borders & inlays",
+      "Design mock-ups before we cut",
+    ],
   },
   {
     icon: "building",
     title: "Commercial Flooring",
     body: "Offices, retail units, gyms, salons and healthcare. We work evenings and weekends so your doors stay open and your trade isn't interrupted.",
-    points: ["Out-of-hours fitting", "Phased installation", "RAMS & full insurance"],
+    points: [
+      "Out-of-hours fitting",
+      "Phased installation",
+      "RAMS & full insurance",
+    ],
   },
   {
     icon: "trim",
-    title: "Skirting & Finishing",
-    body: "Scotia, beading, thresholds and matching trims supplied and fitted so edges, doorways and level changes look deliberate rather than patched.",
-    points: ["Scotia & bead", "Door bars & thresholds", "Skirting refit or replace"],
+    title: "Extra finishes",
+    body: "We have a vast network with other skilled trades for any extra needs if required",
+    points: [],
   },
   {
     icon: "van",
     title: "Uplift & Disposal",
     body: "Old carpet, laminate, vinyl or tile lifted, adhesive residue removed and everything taken away. You come back to a clean, finished room.",
-    points: ["Old floor uplift", "Adhesive removal", "Waste removed & recycled"],
+    points: [
+      "Old floor uplift",
+      "Adhesive removal",
+      "Waste removed & recycled",
+    ],
   },
 ] as const;
 
@@ -174,14 +195,24 @@ export const projects: Project[] = [
       { value: "14 mm", label: "Level correction" },
       { value: "3", label: "Rooms" },
     ],
-    servicesUsed: ["Subfloor Preparation", "LVT Supply & Fit", "Skirting & Finishing"],
+    servicesUsed: [
+      "Subfloor Preparation",
+      "LVT Supply & Fit",
+      "Skirting & Finishing",
+    ],
     brief:
       "The customer wanted herringbone through the hallway and into the kitchen, with a contrasting border framing the run. Two previous fitters had quoted and then walked away once they lifted a floorboard — the original pine subfloor had dropped badly towards the rear of the house.",
     approach:
       "We lifted the old boards, packed and re-fixed the joists, then overlaid the whole ground floor in 6 mm ply before pouring latex to take out a 14 mm fall across the hallway. Only once that had fully cured did we set out the herringbone, centring the pattern on the front door so the first full plank lands square as you walk in. The border was cut on site to follow the slight bow in the party wall, which is the part you would notice if we hadn't.",
     gallery: [
-      { pattern: "herringbone", caption: "Hallway looking towards the front door" },
-      { pattern: "herringbone", caption: "Border detail at the kitchen threshold" },
+      {
+        pattern: "herringbone",
+        caption: "Hallway looking towards the front door",
+      },
+      {
+        pattern: "herringbone",
+        caption: "Border detail at the kitchen threshold",
+      },
       { pattern: "plank", caption: "Ply overlay and latex before fitting" },
       { pattern: "herringbone", caption: "Finished kitchen run" },
     ],
@@ -213,13 +244,20 @@ export const projects: Project[] = [
       { value: "0", label: "Thresholds" },
       { value: "UFH", label: "Heat compatible" },
     ],
-    servicesUsed: ["LVT Supply & Fit", "Subfloor Preparation", "Uplift & Disposal"],
+    servicesUsed: [
+      "LVT Supply & Fit",
+      "Subfloor Preparation",
+      "Uplift & Disposal",
+    ],
     brief:
       "A new extension had joined the old kitchen to the dining room, and the customer wanted the floor to read as one space — no door bars, no change of direction, and nothing that would telegraph where the old external wall used to be.",
     approach:
       "The extension slab and the original suspended floor were at different heights and moved at different rates, so we isolated the join, primed both substrates separately and brought everything up to a single plane with flexible levelling compound rated for underfloor heating. The planks were then set out to run the full length of the space in a brick bond, with the boiler-run commissioned and the heating cycled down before we bonded anything.",
     gallery: [
-      { pattern: "plank", caption: "Full-length run through to the garden doors" },
+      {
+        pattern: "plank",
+        caption: "Full-length run through to the garden doors",
+      },
       { pattern: "plank", caption: "Where the old external wall stood" },
       { pattern: "chevron", caption: "Levelling compound over the slab join" },
       { pattern: "plank", caption: "Finished perimeter and scotia" },
@@ -252,7 +290,11 @@ export const projects: Project[] = [
       { value: "0", label: "Trading days lost" },
       { value: "R10", label: "Slip rating" },
     ],
-    servicesUsed: ["Commercial Flooring", "Uplift & Disposal", "Subfloor Preparation"],
+    servicesUsed: [
+      "Commercial Flooring",
+      "Uplift & Disposal",
+      "Subfloor Preparation",
+    ],
     brief:
       "The store needed its tired vinyl replaced with something that would survive city-centre footfall, but closing midweek was out of the question. Everything had to happen between Saturday close and Monday open, twice.",
     approach:
@@ -291,7 +333,11 @@ export const projects: Project[] = [
       { value: "45°", label: "Mitre angle" },
       { value: "1", label: "Bay window" },
     ],
-    servicesUsed: ["Herringbone & Patterns", "LVT Supply & Fit", "Skirting & Finishing"],
+    servicesUsed: [
+      "Herringbone & Patterns",
+      "LVT Supply & Fit",
+      "Skirting & Finishing",
+    ],
     brief:
       "Chevron in the main living room, centred on the chimney breast rather than the room, with the point of each V running towards the bay window. The customer had seen it done badly elsewhere and was specifically worried about the set-out drifting.",
     approach:
@@ -330,7 +376,11 @@ export const projects: Project[] = [
       { value: "4", label: "Surgeries" },
       { value: "100%", label: "Welded seams" },
     ],
-    servicesUsed: ["Commercial Flooring", "Subfloor Preparation", "Skirting & Finishing"],
+    servicesUsed: [
+      "Commercial Flooring",
+      "Subfloor Preparation",
+      "Skirting & Finishing",
+    ],
     brief:
       "A working practice that could not close. Four surgeries, two corridors and a waiting room needed a hygienic, fully sealed floor with coved skirting so there are no dirt traps where the floor meets the wall.",
     approach:
@@ -369,13 +419,20 @@ export const projects: Project[] = [
       { value: "2", label: "Wet rooms" },
       { value: "DPM", label: "Fully tanked" },
     ],
-    servicesUsed: ["LVT Supply & Fit", "Subfloor Preparation", "Uplift & Disposal"],
+    servicesUsed: [
+      "LVT Supply & Fit",
+      "Subfloor Preparation",
+      "Uplift & Disposal",
+    ],
     brief:
       "The customer wanted the look of stone tile without the cold underfoot or the cracked grout they'd lived with for a decade, across a family bathroom and a small ensuite.",
     approach:
       "Both rooms had chipboard subfloors that had swollen slightly around the WC and bath. We cut out and replaced the affected sections, tanked the whole floor with a liquid DPM and taped the perimeter before fitting. The tiles were laid in a brick bond with a contrasting grouting strip, which gives the stone look while staying a fully sealed, single surface.",
     gallery: [
-      { pattern: "tile", caption: "Family bathroom, brick bond with grout strip" },
+      {
+        pattern: "tile",
+        caption: "Family bathroom, brick bond with grout strip",
+      },
       { pattern: "tile", caption: "Ensuite and shower threshold" },
       { pattern: "plank", caption: "Replaced chipboard and liquid DPM" },
       { pattern: "tile", caption: "Perimeter seal around the WC" },
@@ -414,15 +471,31 @@ export const areaGroups = [
   {
     region: "Shropshire",
     places: [
-      "Shrewsbury", "Telford", "Oswestry", "Bridgnorth", "Ludlow", "Market Drayton",
-      "Whitchurch", "Ellesmere", "Newport", "Wem",
+      "Shrewsbury",
+      "Telford",
+      "Oswestry",
+      "Bridgnorth",
+      "Ludlow",
+      "Market Drayton",
+      "Whitchurch",
+      "Ellesmere",
+      "Newport",
+      "Wem",
     ],
   },
   {
     region: "Manchester",
     places: [
-      "Manchester", "Salford", "Stockport", "Trafford", "Altrincham", "Bolton",
-      "Bury", "Oldham", "Sale", "Didsbury",
+      "Manchester",
+      "Salford",
+      "Stockport",
+      "Trafford",
+      "Altrincham",
+      "Bolton",
+      "Bury",
+      "Oldham",
+      "Sale",
+      "Didsbury",
     ],
   },
 ] as const;
